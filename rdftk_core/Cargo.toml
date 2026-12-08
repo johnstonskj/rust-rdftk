@@ -1,14 +1,14 @@
 [package]
 name = "rdftk_core"
 version = "0.5.7"
-authors = ["Simon Johnston <johnstonskj@gmail.com>"]
-edition = "2021"
 description = "This crate provides the core RDF data model; concrete implementations for Statements and Literals, along with a Resource type that provides a builder-like experience for models."
 documentation = "https://docs.rs/rdftk_core/"
-repository = "https://github.com/johnstonskj/rust-rdftk.git"
-license = "MIT"
-readme = "README.md"
 publish = true
+
+edition.workspace = true
+repository.workspace = true
+homepage.workspace = true
+license.workspace = true
 
 [package.metadata.docs.rs]
 targets = ["x86_64-unknown-linux-gnu"]
@@ -28,15 +28,20 @@ n3_formulae = []
 rdf_star = []
 
 [dependencies]
-base64 = { version = "0.22", optional = true }
-chrono = { version = "0.4", optional = true }
-language-tags = "0.3.2"
-lazy_static = "1.5"
-rdftk_iri = { version = "0.4.0", path = "../rdftk_iri" }
-rdftk_names = { version = "0.2.5", path = "../rdftk_names" }
-rust_decimal = { version = "1.36", optional = true }
-unique_id = "0.1"
-uuid = { version = "1.11", features = ["v4"] }
+base64 = { workspace = true, optional = true }
+chrono = { workspace = true, optional = true }
+language-tags = { workspace = true }
+lazy_static = { workspace = true }
+rust_decimal = { workspace = true, optional = true }
+unique_id = { workspace = true }
+uuid = { workspace = true }
+
+rdftk_iri = { workspace = true }
+rdftk_model = { workspace = true }
+rdftk_names = { workspace = true }
 
 [dev-dependencies]
-parameterized = "2.0.0"
+parameterized = { workspace = true }
+
+[lints]
+workspace = true

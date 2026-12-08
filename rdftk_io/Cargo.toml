@@ -1,14 +1,14 @@
 [package]
 name = "rdftk_io"
 version = "0.3.4"
-authors = ["Simon Johnston <johnstonskj@gmail.com>"]
-edition = "2021"
 description = "This crate provides traits for reading and writing Statements and Graphs as well as implementations of these for common representations."
 documentation = "https://docs.rs/rdftk_core/"
-repository = "https://github.com/johnstonskj/rust-rdftk.git"
-license = "MIT"
-readme = "README.md"
 publish = true
+
+edition.workspace = true
+repository.workspace = true
+homepage.workspace = true
+license.workspace = true
 
 [package.metadata.docs.rs]
 targets = ["x86_64-unknown-linux-gnu"]
@@ -26,23 +26,25 @@ turtle = ["pest", "pest_derive"]
 xml = ["xml-rs"]
 
 [dependencies]
-itertools = "0.13"
-lazy_static = "1.4"
-objio = "0.1.1"
-rdftk_core = { version = "0.5.7", path = "../rdftk_core" }
-rdftk_iri = { version = "0.4.0", path = "../rdftk_iri" }
-rdftk_names = { version = "0.2.5", path = "../rdftk_names" }
-regex = "1.5"
-tracing = "0.1.40"
+itertools = { workspace = true }
+lazy_static = { workspace = true }
+objio = { workspace = true }
+rdftk_core = { workspace = true }
+rdftk_iri = { workspace = true }
+rdftk_names = { workspace = true }
+regex = { workspace = true }
+tracing = { workspace = true }
 
 # feature-dependencies
-pest = { version = "2.7", optional = true }
-pest_derive = { version = "2.7", optional = true }
-serde_json = { version = "1.0", optional = true }
-xml-rs = { version = "0.8", optional = true }
+pest = { workspace = true, optional = true }
+pest_derive = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+xml-rs = { workspace = true, optional = true }
 
 [dev-dependencies]
-indoc = "2.0"
-log = "0.4.22"
-pretty_assertions = "1.4"
-pretty_env_logger = "0.5"
+indoc = { workspace = true }
+log = { workspace = true }
+pretty_assertions = { workspace = true }
+
+[lints]
+workspace = true

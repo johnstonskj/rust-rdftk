@@ -6,11 +6,67 @@ members = [
     "rdftk_core",
     "rdftk_io",
     "rdftk_iri",
+    "rdftk_model",
     "rdftk_names",
-    #    "rdftk_ontology",
-    #    "rdftk_query",
-    #    "rdftk_skos",
+    "rdftk_ontology",
+    "rdftk_query",
+    "rdftk_skos",
 ]
+
+[workspace.dependencies]
+base64 = "0.23"
+bimap = "0.6"
+chrono = "0.4"
+clap = { version = "4.5", features = ["derive", "env", "wrap_help"] }
+clio = { version = "0.3.5", features = ["clap-parse"] }
+combine = "4.6"
+csv = "1.1"
+document-features = "0.2"
+error-chain = "0.12"
+human-panic = "2.0.2"
+indoc = "2.0"
+itertools = "0.15"
+language-tags = "0.3.2"
+lazy_static = "1.5"
+log = "0.4.22"
+objio = "0.1"
+parameterized = "2.0.0"
+paste = "1.0"
+pastey = "0.2"
+pest = "2.7"
+pest_derive = "2.7"
+pretty_assertions = "1.4"
+proptest = "1"
+regex = "1.5"
+rust_decimal = "1.36"
+serde = { version = "1.0", default-features = false, features = ["derive"] }
+serde_json = "1"
+serde_with = "3.25"
+somedoc = "0.2"
+strum = { version = "0.28", default-features = false, features = ["derive"] }
+thiserror = { version = "2.0", default-features = false }
+tracing = "0.1.40"
+tracing-subscriber = { version = "0.3.18", features = ["env-filter"] }
+unique_id = "0.1"
+url = { version = "2.5", default-features = false }
+uuid = { version = "1.29", default-features = false, features = ["v4"] }
+xml-rs = "1.0"
+
+rdftk_cli = { version = "*", path = "./rdftk_cli/" }
+rdftk_core = { version = "*", path = "./rdftk_core/" }
+rdftk_io = { version = "*", path = "./rdftk_io/" }
+rdftk_iri = { version = "*", path = "./rdftk_iri/" }
+rdftk_names = { version = "*", path = "./rdftk_names/" }
+rdftk_model = { version = "*", path = "./rdftk_model/" }
+rdftk_ontology = { version = "*", path = "./rdftk_ontology/" }
+rdftk_query = { version = "*", path = "./rdftk_query/" }
+rdftk_skos = { version = "*", path = "./rdftk_skos/" }
+
+[workspace.package]
+edition = "2024"
+repository = "https://github.com/johnstonskj/rust-rdftk"
+homepage = "https://simonkjohnston.life/rust-rdftk"
+license = "MIT"
 
 [workspace.lints.rust]
 absolute_paths_not_starting_with_crate = "warn"
@@ -51,3 +107,8 @@ private_intra_doc_links = "warn"
 
 [workspace.lints.clippy]
 all = "warn"
+
+# The profile that 'dist' will build with
+[profile.dist]
+inherits = "release"
+lto = "thin"

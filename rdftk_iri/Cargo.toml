@@ -1,53 +1,50 @@
 [package]
 name = "rdftk_iri"
-version = "0.4.1"
-authors = ["Simon Johnston <johnstonskj@gmail.com>"]
-edition = "2024"
+version = "0.4.2"
 description = "This crate provides an implementation of the IRI and URI specifications."
-documentation = "https://docs.rs/rdftk_core/"
-repository = "https://github.com/johnstonskj/rust-rdftk.git"
-license = "MIT OR Apache-2.0"
-readme = "README.md"
+documentation = "https://docs.rs/rdftk_iri/"
 publish = true
+
+edition.workspace = true
+repository.workspace = true
+homepage.workspace = true
+license.workspace = true
 
 [package.metadata.docs.rs]
 targets = ["x86_64-unknown-linux-gnu"]
 
-[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dev-dependencies.wasm-bindgen-test]
-version = "0.3"
-
 [features]
-default = ["std", "genid", "serde"]
+default = ["genid", "serde"]
 
 ## This feature implies the presence of the Rust standard library. If not present
 ## the `no_std` configuration attribute is set.
-"std" = ["alloc", "bimap/std", "strum/std", "url/std", "uuid?/std"]
-
-"alloc" = []
+"std" = []
 
 ## This feature enables the `Iri::genid` method, if not required it also
 ## removes the dependency on the uuid [crate](https://crates.io/crates/uuid).
 "genid" = ["uuid"]
 
 ## This feature provides serde serialization for all types defined in the crate.
-"serde" = ["std", "dep:serde", "bimap/serde", "url/serde"]
+"serde" = ["dep:serde", "serde_with", "bimap/serde", "url/serde"]
 
 [dependencies]
-bimap = { version = "0.6", default-features = false }
-document-features = "0.2"
-serde = { version = "1.0", optional = true, default-features = false, features = [
-    "derive",
-] }
-strum = { version = "0.28", default-features = false, features = ["derive"] }
-thiserror = { version = "2.0", default-features = false }
-url = { version = "2.5", default-features = false }
-uuid = { version = "1.23", default-features = false, features = [
-    "v4",
-], optional = true }
+bimap = { workspace = true }
+document-features = { workspace = true }
+serde = { workspace = true, features = ["derive"], optional = true }
+serde_with = { workspace = true, optional = true }
+strum = { workspace = true }
+thiserror = { workspace = true }
+url = { workspace = true }
+uuid = { workspace = true, optional = true }
+
+rdftk_model = { workspace = true }
 
 [dev-dependencies]
-proptest = "1"
-serde_json = "1"
+proptest = { workspace = true }
+serde_json = { workspace = true }
 
 [lints]
 workspace = true
+
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dev-dependencies.wasm-bindgen-test]
+version = "0.3"
