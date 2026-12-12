@@ -4,12 +4,13 @@ The RDF toolkit for Rust is a set of crates providing the ability to work with R
 consistent set of tools for reading and writing files, manipulating models programmatically, and working with graph
 (triple) stores.
 
-![MIT License](https://img.shields.io/badge/license-mit-118811.svg)
-![Minimum Rust Version](https://img.shields.io/badge/Min%20Rust-1.40-green.svg)
-![Build](https://github.com/johnstonskj/rust-rdftk/workflows/Rust/badge.svg)
-![Audit](https://github.com/johnstonskj/rust-rdftk/workflows/Security%20audit/badge.svg)
-![mdbook to pages](https://github.com/johnstonskj/rust-rdftk/workflows/mdbook%20to%20pages/badge.svg)
+[![MIT License](https://img.shields.io/badge/license-mit-118811.svg)](https://opensource.org/license/mit)
+![maintenance-status](https://img.shields.io/badge/maintenance-actively--developed-brightgreen.svg)
 [![GitHub stars](https://img.shields.io/github/stars/johnstonskj/rust-rdftk.svg)](https://github.com/johnstonskj/rust-rdftk/stargazers)
+
+[![Rust Workflow](https://github.com/johnstonskj/rust-email_address/actions/workflows/rust.yml/badge.svg)](<https://github.com/johnstonskj/rust-email_address/actions/workflows/rust.yml>)
+[![Security Audit Workflow](https://github.com/johnstonskj/rust-email_address/actions/workflows/security-audit.yml/badge.svg)](<https://github.com/johnstonskj/rust-email_address/actions/workflows/security-audit.yml>)
+[![Pages Workflow](https://github.com/johnstonskj/rust-rdftk/workflows/mdbook%20to%20pages/badge.svg)](https://github.com/johnstonskj/rust-rdftk/workflows/mdbook%20to%20pages)
 
 Note that, in terms of implementation, the primary goals of the RDFtk project is to provide a consistent and complete
 set of crates for handling RDF data. To this end the crates will value readability and usability over runtime
