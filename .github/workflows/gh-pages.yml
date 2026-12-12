@@ -1,32 +1,38 @@
-name: mdbook to pages
+name: mdbook to Pages
 
 on:
   push:
-    branches:
-      - master
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
 
-defaults:
-  run:
-    shell: bash
-    working-directory: ./book
+env:
+  BOOK_FOLDER: "rust-rfham.github.io"
 
 jobs:
-  deploy:
-    runs-on: ubuntu-18.04
+  build:
+    name: Build, Test and Deploy
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write # To push a branch 
+      pull-requests: write # To create a PR from that branch
+
     steps:
-      - uses: actions/checkout@v2
+      - name: Check out source
+        uses: actions/checkout@v4
 
-      - name: Setup mdBook
-        uses: peaceiris/actions-mdbook@v1
+      - name: Install Rust toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@v2
+
+      - name: Install mdbook binary via cargo
+        run: (test -x ${HOME}/.cargo/bin/mdbook || cargo install --vers "^0.4" mdbook)
+
+      - name: Build and test book
+        run: mdbook build ${{ env.BOOK_FOLDER }} && mdbook test ${{ env.BOOK_FOLDER }}
+
+      - name: Deploy to pages
+        uses: JamesIves/github-pages-deploy-action@4.1.7
         with:
-          mdbook-version: '0.3.7'
-          # mdbook-version: 'latest'
-
-      - name: Build
-        run: mdbook build
-
-      - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./book/publish
+          branch: gh-pages
+          folder: ${{ env.BOOK_FOLDER }}/mdbook
